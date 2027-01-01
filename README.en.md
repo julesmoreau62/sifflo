@@ -34,7 +34,7 @@ This is the complete procedure in short form. The [French guide](AUTO-HEBERGEMEN
 
 > **Not yet tested end to end.** The database steps, access rules and table restore were checked on a local PostgreSQL 17, and the build on a local machine. A full installation on new Supabase and Cloudflare accounts has not been done. Please report any step that fails.
 
-You need Node.js 22.18+, a **new, empty** Supabase project, a Cloudflare account (ideally with a domain managed there), and an SMTP server. SMTP is required: Supabase's built-in email only reaches members of your Supabase team. The live app uses the Cloudflare Workers Paid plan ($5/month); the free plan has not been tried.
+You need Node.js 22.18+, a **new, empty** Supabase project, a Cloudflare account (ideally with a domain managed there), and an SMTP server. SMTP is required: Supabase's built-in email only reaches members of your Supabase team. Cloudflare's free plan should be enough to get started, but it has not been tested yet; the reference app ran on the Workers Paid plan ($5/month).
 
 The examples use `app.myclub.org` as the app address. Without a domain, use `sifflo.<your-account>.workers.dev`; Cloudflare's shared cache has no effect there.
 

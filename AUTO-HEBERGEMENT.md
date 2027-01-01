@@ -14,7 +14,7 @@ Ce guide s'adresse à un club qui veut installer Sifflo **pour lui**, sur ses pr
 |---|---|
 | Node.js | 22.18 ou plus |
 | Supabase | un projet neuf et vide (base, comptes, images). Sur l'offre gratuite, un projet inactif est mis en pause |
-| Cloudflare | un compte, et de préférence un nom de domaine géré par Cloudflare. L'appli en ligne tourne sur l'offre **Workers Paid** (5 $/mois) ; l'offre gratuite n'a pas été essayée |
+| Cloudflare | un compte, et de préférence un nom de domaine géré par Cloudflare. L'offre gratuite devrait suffire pour démarrer, mais elle n'a pas encore été testée ; l'appli de référence a tourné sur l'offre **Workers Paid** (5 $/mois) |
 | Serveur d'e-mails (SMTP) | obligatoire : sans lui, Supabase n'écrit qu'aux membres de ton équipe Supabase, et ni les familles ni les dirigeants ne reçoivent leurs liens |
 | `psql` | facultatif, pour appliquer les migrations en une commande |
 

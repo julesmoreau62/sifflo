@@ -71,7 +71,7 @@ Demande ces informations, en quelques questions courtes :
 Annonce ensuite :
 
 - **Comptes nécessaires :** Supabase, Cloudflare et un service SMTP.
-- **Coût :** l'appli de référence tourne sur Cloudflare *Workers Paid* (5 $/mois au moment d'écrire, à vérifier). L'offre gratuite de Cloudflare n'a pas été essayée. Sur l'offre gratuite de Supabase, un projet inactif est mis en pause. S'ajoutent le nom de domaine et, selon le volume, le SMTP.
+- **Coût :** l'offre gratuite de Cloudflare devrait suffire pour démarrer, mais elle n'a pas encore été testée : préviens la personne. Si elle ne suffit pas (« exceeded CPU »), passer à *Workers Paid* (5 $/mois au moment d'écrire, à vérifier), l'offre de l'appli de référence. Sur l'offre gratuite de Supabase, un projet inactif est mis en pause. S'ajoutent le nom de domaine et, selon le volume, le SMTP.
 - **Responsabilité :** le club traitera des données personnelles, dont celles de mineurs (étape 10).
 
 **Hébergeurs.** Ce guide décrit Supabase et Cloudflare, la configuration conseillée. Si le club veut autre chose, lis « Et avec d'autres hébergeurs ? » dans [AUTO-HEBERGEMENT.md](AUTO-HEBERGEMENT.md#et-avec-dautres-hébergeurs-) et annonce ce qu'il faudra adapter. Si le club confirme, fais l'adaptation avec lui :

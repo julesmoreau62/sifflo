@@ -145,7 +145,7 @@ Première mise en ligne : étapes 4 à 6 de [AUTO-HEBERGEMENT.md](AUTO-HEBERGEME
 
 `npm run preview` construit et lance le worker en local (http://localhost:8787) ; `curl "http://localhost:8787/__scheduled?cron=0+17+*+*+*"` déclenche le rappel des bénévoles. Le résultat s'affiche dans les journaux du worker.
 
-Le worker est sur l'offre **Workers Paid** (5 $/mois) : 30 s de calcul par requête par défaut (jusqu'à 5 min si besoin, dans `wrangler.jsonc`), 30 millions de millisecondes de calcul incluses par mois. Depuis septembre 2026, Cloudflare ne limite plus la taille compressée du worker (3 Mo en gratuit, 10 Mo en payant auparavant) : seule compte la taille non compressée, 64 Mio au plus (l'appli fait environ 3 Mo compressé, à vérifier avec `npx wrangler deploy --dry-run`). Le `proxy.ts` de Next 16 tourne en mode Node, prise en charge marquée « expérimentale » par OpenNext : tester la connexion après chaque mise à jour de Next ou de l'adaptateur.
+L'offre gratuite de Cloudflare devrait suffire pour démarrer, mais elle n'a pas encore été testée. L'appli de référence a tourné sur l'offre **Workers Paid** (5 $/mois) : 30 s de calcul par requête par défaut (jusqu'à 5 min si besoin, dans `wrangler.jsonc`), 30 millions de millisecondes de calcul incluses par mois. Depuis septembre 2026, Cloudflare ne limite plus la taille compressée du worker (3 Mo en gratuit, 10 Mo en payant auparavant) : seule compte la taille non compressée, 64 Mio au plus (l'appli fait environ 3 Mo compressé, à vérifier avec `npx wrangler deploy --dry-run`). Le `proxy.ts` de Next 16 tourne en mode Node, prise en charge marquée « expérimentale » par OpenNext : tester la connexion après chaque mise à jour de Next ou de l'adaptateur.
 
 ### Rappels quotidiens
 
