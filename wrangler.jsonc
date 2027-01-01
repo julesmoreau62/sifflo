@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Point d'entrée : le worker généré par OpenNext + la tâche planifiée (worker.ts)
+  "main": "worker.ts",
+  "name": "sifflo",
+  // Ton compte Cloudflare : la mise en ligne ne peut pas partir sur un autre. Guide : AUTO-HEBERGEMENT.md
+  "account_id": "IDENTIFIANT_DU_COMPTE_CLOUDFLARE",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Le worker tourne à côté de la base Supabase (ici AWS Paris) plutôt qu'à côté du visiteur : une page
+  // fait plusieurs allers-retours successifs vers la base (environ 30 ms gagnés sur chacun), contre un
+  // seul aller-retour visiteur → worker en plus. Les fichiers statiques restent servis au plus près.
+  // Vérifier l'en-tête `cf-placement` d'une réponse (remote-ARN…). Retirer ce bloc pour revenir en arrière.
+  "placement": {
+    "region": "aws:eu-west-3"
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // Adresse de l'appli ; le DNS est créé par Cloudflare. Sans nom de domaine : supprimer ce bloc,
+  // l'appli est alors servie sur https://sifflo.<ton-compte>.workers.dev.
+  "routes": [
+    { "pattern": "appli.exemple.fr", "zone_name": "exemple.fr", "custom_domain": true }
+  ],
+  // Rappels (bénévoles, officiels, convocations) chaque jour à 17 h UTC : 18 h l'hiver, 19 h l'été à Paris
+  "triggers": {
+    "crons": ["0 17 * * *"]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
